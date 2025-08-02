@@ -1,0 +1,174 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard - Organizador de Tarefas{% endblock %}
+
+{% block content %}
+<div class="row">
+    <!-- Sidebar -->
+    <div class="col-md-3">
+        <div class="card">
+            <div class="card-header bg-primary text-white">
+                <h5><i class="fas fa-plus me-2"></i>Nova Tarefa</h5>
+            </div>
+            <div class="card-body">
+                <form id="taskForm">
+                    <div class="mb-3">
+                        <label for="titulo" class="form-label">Título</label>
+                        <input type="text" class="form-control" id="titulo" name="titulo" required>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label for="descricao" class="form-label">Descrição</label>
+                        <textarea class="form-control" id="descricao" name="descricao" rows="3"></textarea>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label for="tipo" class="form-label">Tipo</label>
+                        <select class="form-select" id="tipo" name="tipo">
+                            <option value="diaria">Diária</option>
+                            <option value="semanal">Semanal</option>
+                            <option value="mensal">Mensal</option>
+                        </select>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label for="data_inicio" class="form-label">Data/Hora Início</label>
+                        <input type="datetime-local" class="form-control" id="data_inicio" name="data_inicio" required>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label for="data_fim" class="form-label">Data/Hora Fim</label>
+                        <input type="datetime-local" class="form-control" id="data_fim" name="data_fim" required>
+                    </div>
+                    
+                    <div class="d-grid">
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fas fa-plus me-2"></i>Adicionar Tarefa
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+        
+        <!-- Filtros -->
+        <div class="card mt-3">
+            <div class="card-header bg-secondary text-white">
+                <h6><i class="fas fa-filter me-2"></i>Filtros</h6>
+            </div>
+            <div class="card-body">
+                <div class="mb-2">
+                    <button class="btn btn-outline-primary btn-sm w-100" onclick="filterTasks('todas')">
+                        <i class="fas fa-list me-2"></i>Todas
+                    </button>
+                </div>
+                <div class="mb-2">
+                    <button class="btn btn-outline-success btn-sm w-100" onclick="filterTasks('diaria')">
+                        <i class="fas fa-calendar-day me-2"></i>Diárias
+                    </button>
+                </div>
+                <div class="mb-2">
+                    <button class="btn btn-outline-warning btn-sm w-100" onclick="filterTasks('semanal')">
+                        <i class="fas fa-calendar-week me-2"></i>Semanais
+                    </button>
+                </div>
+                <div class="mb-2">
+                    <button class="btn btn-outline-info btn-sm w-100" onclick="filterTasks('mensal')">
+                        <i class="fas fa-calendar-alt me-2"></i>Mensais
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Main Content -->
+    <div class="col-md-9">
+        <div class="card">
+            <div class="card-header bg-dark text-white d-flex justify-content-between align-items-center">
+                <h5><i class="fas fa-tasks me-2"></i>Minhas Tarefas</h5>
+                <div>
+                    <button class="btn btn-outline-light btn-sm" onclick="loadTasks()">
+                        <i class="fas fa-sync-alt me-2"></i>Atualizar
+                    </button>
+                </div>
+            </div>
+            <div class="card-body">
+                <div id="tasks-container">
+                    <div class="text-center py-5">
+                        <div class="spinner-border text-primary" role="status">
+                            <span class="visually-hidden">Carregando...</span>
+                        </div>
+                        <p class="mt-2">Carregando tarefas...</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Modal para Editar Tarefa -->
+<div class="modal fade" id="editTaskModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">
+                    <i class="fas fa-edit me-2"></i>Editar Tarefa
+                </h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <form id="editTaskForm">
+                    <input type="hidden" id="edit_task_id" name="task_id">
+                    
+                    <div class="mb-3">
+                        <label for="edit_titulo" class="form-label">Título</label>
+                        <input type="text" class="form-control" id="edit_titulo" name="titulo" required>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label for="edit_descricao" class="form-label">Descrição</label>
+                        <textarea class="form-control" id="edit_descricao" name="descricao" rows="3"></textarea>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label for="edit_tipo" class="form-label">Tipo</label>
+                        <select class="form-select" id="edit_tipo" name="tipo">
+                            <option value="diaria">Diária</option>
+                            <option value="semanal">Semanal</option>
+                            <option value="mensal">Mensal</option>
+                        </select>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label for="edit_data_inicio" class="form-label">Data/Hora Início</label>
+                        <input type="datetime-local" class="form-control" id="edit_data_inicio" name="data_inicio" required>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label for="edit_data_fim" class="form-label">Data/Hora Fim</label>
+                        <input type="datetime-local" class="form-control" id="edit_data_fim" name="data_fim" required>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label for="edit_status" class="form-label">Status</label>
+                        <select class="form-select" id="edit_status" name="status">
+                            <option value="pendente">Pendente</option>
+                            <option value="em_andamento">Em Andamento</option>
+                            <option value="concluida">Concluída</option>
+                        </select>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                <button type="button" class="btn btn-primary" onclick="updateTask()">
+                    <i class="fas fa-save me-2"></i>Salvar Alterações
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{{ url_for('static', filename='js/tasks.js') }}"></script>
+{% endblock %}

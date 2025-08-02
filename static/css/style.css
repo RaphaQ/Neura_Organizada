@@ -1,0 +1,344 @@
+/* Estilos personalizados para o Organizador de Tarefas */
+
+:root {
+    --primary-color: #0d6efd;
+    --success-color: #198754;
+    --warning-color: #ffc107;
+    --danger-color: #dc3545;
+    --info-color: #0dcaf0;
+    --dark-color: #212529;
+    --light-color: #f8f9fa;
+}
+
+body {
+    background-color: #f5f5f5;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* Navbar customizada */
+.navbar-brand {
+    font-weight: bold;
+    font-size: 1.5rem;
+}
+
+/* Cards */
+.card {
+    border: none;
+    border-radius: 10px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    transition: transform 0.2s ease-in-out;
+}
+
+.card:hover {
+    transform: translateY(-2px);
+}
+
+.card-header {
+    border-radius: 10px 10px 0 0 !important;
+    font-weight: 600;
+}
+
+/* Task Cards */
+.task-card {
+    margin-bottom: 15px;
+    border-left: 4px solid var(--primary-color);
+}
+
+.task-card.task-diaria {
+    border-left-color: var(--success-color);
+}
+
+.task-card.task-semanal {
+    border-left-color: var(--warning-color);
+}
+
+.task-card.task-mensal {
+    border-left-color: var(--info-color);
+}
+
+.task-card.task-pendente {
+    background-color: #fff;
+}
+
+.task-card.task-em_andamento {
+    background-color: #fff3cd;
+}
+
+.task-card.task-concluida {
+    background-color: #d1e7dd;
+    opacity: 0.8;
+}
+
+.task-card.task-atrasada {
+    background-color: #f8d7da;
+    border-left-color: var(--danger-color);
+}
+
+/* Task Status Badges */
+.status-badge {
+    font-size: 0.75rem;
+    padding: 0.25rem 0.5rem;
+    border-radius: 15px;
+}
+
+.status-pendente {
+    background-color: var(--warning-color);
+    color: var(--dark-color);
+}
+
+.status-em_andamento {
+    background-color: var(--info-color);
+    color: var(--dark-color);
+}
+
+.status-concluida {
+    background-color: var(--success-color);
+    color: white;
+}
+
+.status-atrasada {
+    background-color: var(--danger-color);
+    color: white;
+}
+
+/* Task Type Badges */
+.type-badge {
+    font-size: 0.7rem;
+    padding: 0.2rem 0.4rem;
+    border-radius: 10px;
+    font-weight: 500;
+}
+
+.type-diaria {
+    background-color: var(--success-color);
+    color: white;
+}
+
+.type-semanal {
+    background-color: var(--warning-color);
+    color: var(--dark-color);
+}
+
+.type-mensal {
+    background-color: var(--info-color);
+    color: var(--dark-color);
+}
+
+/* Botões customizados */
+.btn {
+    border-radius: 8px;
+    font-weight: 500;
+    transition: all 0.2s ease-in-out;
+}
+
+.btn:hover {
+    transform: translateY(-1px);
+}
+
+.btn-sm {
+    font-size: 0.8rem;
+}
+
+/* Task Actions */
+.task-actions {
+    display: flex;
+    gap: 5px;
+    flex-wrap: wrap;
+}
+
+.task-actions .btn {
+    padding: 0.25rem 0.5rem;
+    font-size: 0.75rem;
+}
+
+/* Time Display */
+.task-time {
+    font-size: 0.85rem;
+    color: #6c757d;
+}
+
+.task-time i {
+    margin-right: 5px;
+}
+
+/* Progress Indicators */
+.progress-ring {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.7rem;
+    font-weight: bold;
+    color: white;
+}
+
+.progress-ring.pending {
+    background-color: var(--warning-color);
+    color: var(--dark-color);
+}
+
+.progress-ring.in-progress {
+    background-color: var(--info-color);
+    color: var(--dark-color);
+}
+
+.progress-ring.completed {
+    background-color: var(--success-color);
+}
+
+.progress-ring.overdue {
+    background-color: var(--danger-color);
+}
+
+/* Toast Customization */
+.toast {
+    border-radius: 10px;
+}
+
+.toast-success {
+    border-left: 4px solid var(--success-color);
+}
+
+.toast-error {
+    border-left: 4px solid var(--danger-color);
+}
+
+.toast-warning {
+    border-left: 4px solid var(--warning-color);
+}
+
+.toast-info {
+    border-left: 4px solid var(--info-color);
+}
+
+/* Modal Customization */
+.modal-content {
+    border-radius: 15px;
+    border: none;
+}
+
+.modal-header {
+    border-radius: 15px 15px 0 0;
+}
+
+/* Form Customization */
+.form-control, .form-select {
+    border-radius: 8px;
+    border: 1px solid #dee2e6;
+    transition: border-color 0.15s ease-in-out, box-shadow 0.15s ease-in-out;
+}
+
+.form-control:focus, .form-select:focus {
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 0.2rem rgba(13, 110, 253, 0.25);
+}
+
+.input-group-text {
+    border-radius: 8px 0 0 8px;
+    background-color: var(--light-color);
+    border: 1px solid #dee2e6;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .task-actions {
+        justify-content: center;
+        margin-top: 10px;
+    }
+    
+    .card-body {
+        padding: 1rem;
+    }
+    
+    .task-card .row {
+        text-align: center;
+    }
+    
+    .task-card .col-md-8,
+    .task-card .col-md-4 {
+        margin-bottom: 10px;
+    }
+}
+
+/* Loading Animation */
+.loading-spinner {
+    display: inline-block;
+    width: 20px;
+    height: 20px;
+    border: 3px solid rgba(255, 255, 255, 0.3);
+    border-radius: 50%;
+    border-top-color: #fff;
+    animation: spin 1s ease-in-out infinite;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+/* Empty State */
+.empty-state {
+    text-align: center;
+    padding: 3rem 1rem;
+    color: #6c757d;
+}
+
+.empty-state i {
+    font-size: 4rem;
+    margin-bottom: 1rem;
+    opacity: 0.5;
+}
+
+.empty-state h5 {
+    margin-bottom: 0.5rem;
+}
+
+/* Alarm Modal */
+.modal-content.border-warning {
+    border: 3px solid var(--warning-color) !important;
+}
+
+.alarm-icon {
+    font-size: 3rem;
+    color: var(--warning-color);
+    animation: pulse 1s infinite;
+}
+
+@keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.1); }
+    100% { transform: scale(1); }
+}
+
+/* Task Priority Indicators */
+.priority-high {
+    border-left-color: var(--danger-color) !important;
+}
+
+.priority-medium {
+    border-left-color: var(--warning-color) !important;
+}
+
+.priority-low {
+    border-left-color: var(--success-color) !important;
+}
+
+/* Scrollbar Customization */
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: #f1f1f1;
+    border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #c1c1c1;
+    border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #a8a8a8;
+}
